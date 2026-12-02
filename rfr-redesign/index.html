@@ -40,7 +40,7 @@
     [contenteditable] { outline: none; }
     [contenteditable="true"]:focus { box-shadow: 0 0 0 2px #FF4921; border-radius: 2px; }
     #mobile-menu { display: none; }
-    @media (max-width: 767px) {
+    @media (max-width: 1023px) {
       #mobile-menu.open { display: block; max-height: calc(100vh - 104px); max-height: calc(100dvh - 104px); overflow-y: auto; }
     }
   </style>
@@ -65,40 +65,35 @@
 
 <!-- Nav -->
 <nav class="sticky top-0 z-40 px-4 md:px-6 pt-4">
-  <div class="max-w-7xl mx-auto bg-white rounded-full shadow-sm border border-rfr-border pl-6 pr-6 md:pr-3 h-16 md:h-[72px] flex items-center justify-between">
+  <div class="max-w-7xl mx-auto bg-white rounded-full shadow-sm border border-rfr-border pl-6 pr-6 lg:pr-3 h-16 md:h-[72px] flex items-center justify-between">
     <a href="." class="shrink-0" aria-label="Remote First Recruiting home">
       <img src="assets/rfr-logo-black.png" alt="Remote First Recruiting" width="480" height="122" class="h-8 md:h-9 w-auto">
     </a>
-    <div class="hidden md:flex items-center gap-8 text-sm font-medium text-rfr-black">
-      <!-- About dropdown -->
-      <div id="dd-about" class="relative">
-        <button onclick="toggleDD('about')" class="flex items-center gap-1 hover:text-rfr-red transition-colors">
-          About
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-        </button>
-        <div id="dd-about-menu" class="hidden absolute left-0 top-full mt-4 w-48 bg-white border border-rfr-border rounded-2xl shadow-lg py-3 z-50 font-normal">
-          <a href="about/" class="block px-4 py-2 text-sm hover:bg-rfr-gray-light hover:text-rfr-black transition-colors">Our Story</a>
-          <a href="case-studies/" class="block px-4 py-2 text-sm hover:bg-rfr-gray-light hover:text-rfr-black transition-colors">Case Studies</a>
-          <a href="services/" class="block px-4 py-2 text-sm hover:bg-rfr-gray-light hover:text-rfr-black transition-colors">Services &amp; Pricing</a>
-        </div>
-      </div>
-      <!-- Popular Hires dropdown -->
+    <div class="hidden lg:flex items-center gap-6 xl:gap-8 text-sm font-medium text-rfr-black">
+      <a href="." class="hover:text-rfr-red transition-colors">Home</a>
+      <a href="about/" class="hover:text-rfr-red transition-colors">About</a>
+      <a href="services/" class="hover:text-rfr-red transition-colors">Services</a>
+      <a href="services/#pricing" class="hover:text-rfr-red transition-colors">Pricing</a>
+      <a href="case-studies/" class="hover:text-rfr-red transition-colors">Case studies</a>
+      <!-- Roles We Fill dropdown -->
       <div id="dd-hires" class="relative">
         <button onclick="toggleDD('hires')" class="flex items-center gap-1 hover:text-rfr-red transition-colors">
-          Popular Hires
+          Roles We Fill
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
         </button>
-        <div id="dd-hires-menu" class="hidden absolute left-0 top-full mt-4 w-56 bg-white border border-rfr-border rounded-2xl shadow-lg py-3 z-50 font-normal">
-          <a href="hire-csms/" class="block px-4 py-2 text-sm hover:bg-rfr-gray-light hover:text-rfr-black transition-colors">Hire CSMs</a>
-          <a href="hire-sdr-in-latin-america/" class="block px-4 py-2 text-sm hover:bg-rfr-gray-light hover:text-rfr-black transition-colors">Hire SDRs in LATAM</a>
-          <a href="hire-in-latin-america/" class="block px-4 py-2 text-sm hover:bg-rfr-gray-light hover:text-rfr-black transition-colors">Hire in Latin America</a>
-          <a href="hire-in-europe/" class="block px-4 py-2 text-sm hover:bg-rfr-gray-light hover:text-rfr-black transition-colors">Hire in Europe</a>
-          <a href="hire-in-north-america/" class="block px-4 py-2 text-sm hover:bg-rfr-gray-light hover:text-rfr-black transition-colors">Hire in North America</a>
-          <a href="operational-hires/" class="block px-4 py-2 text-sm hover:bg-rfr-gray-light hover:text-rfr-black transition-colors">Operational Hires</a>
+        <div id="dd-hires-menu" class="hidden absolute left-0 top-full mt-4 w-64 bg-white border border-rfr-border rounded-2xl shadow-lg py-3 z-50 font-normal">
+          <a href="hire-csms/" class="block px-4 py-2 text-sm hover:bg-rfr-gray-light hover:text-rfr-black transition-colors">Customer Success Managers</a>
+          <a href="hire-sdr-in-latin-america/" class="block px-4 py-2 text-sm hover:bg-rfr-gray-light hover:text-rfr-black transition-colors">Sales Development Reps</a>
           <a href="sales-hires/" class="block px-4 py-2 text-sm hover:bg-rfr-gray-light hover:text-rfr-black transition-colors">Sales Hires</a>
-          <a href="digital-marketing/" class="block px-4 py-2 text-sm hover:bg-rfr-gray-light hover:text-rfr-black transition-colors">Digital Marketing</a>
-          <a href="technical-hires/" class="block px-4 py-2 text-sm hover:bg-rfr-gray-light hover:text-rfr-black transition-colors">Technical Hires</a>
+          <a href="technical-hires/" class="block px-4 py-2 text-sm hover:bg-rfr-gray-light hover:text-rfr-black transition-colors">Technical &amp; Engineering</a>
+          <a href="digital-marketing/" class="block px-4 py-2 text-sm hover:bg-rfr-gray-light hover:text-rfr-black transition-colors">Digital Marketing &amp; SEO</a>
+          <a href="operational-hires/" class="block px-4 py-2 text-sm hover:bg-rfr-gray-light hover:text-rfr-black transition-colors">Operations &amp; Project Managers</a>
           <a href="contract-staffing/" class="block px-4 py-2 text-sm hover:bg-rfr-gray-light hover:text-rfr-black transition-colors">Contract Staffing</a>
+          <div class="border-t border-rfr-border my-2"></div>
+          <p class="px-4 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-widest text-rfr-gray-mid">Hire by region</p>
+          <a href="hire-in-latin-america/" class="block px-4 py-2 text-sm hover:bg-rfr-gray-light hover:text-rfr-black transition-colors">Latin America</a>
+          <a href="hire-in-europe/" class="block px-4 py-2 text-sm hover:bg-rfr-gray-light hover:text-rfr-black transition-colors">Europe</a>
+          <a href="hire-in-north-america/" class="block px-4 py-2 text-sm hover:bg-rfr-gray-light hover:text-rfr-black transition-colors">North America</a>
         </div>
       </div>
       <!-- Resources dropdown -->
@@ -107,15 +102,15 @@
           Resources
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
         </button>
-        <div id="dd-resources-menu" class="hidden absolute left-0 top-full mt-4 w-52 bg-white border border-rfr-border rounded-2xl shadow-lg py-3 z-50 font-normal">
+        <div id="dd-resources-menu" class="hidden absolute right-0 top-full mt-4 w-52 bg-white border border-rfr-border rounded-2xl shadow-lg py-3 z-50 font-normal">
           <a href="blog/" class="block px-4 py-2 text-sm hover:bg-rfr-gray-light hover:text-rfr-black transition-colors">Blog</a>
           <a href="templates/" class="block px-4 py-2 text-sm hover:bg-rfr-gray-light hover:text-rfr-black transition-colors">Templates &amp; SOPs</a>
           <a href="6-smart-hires/" class="block px-4 py-2 text-sm hover:bg-rfr-gray-light hover:text-rfr-black transition-colors">6 Smart Hires</a>
         </div>
       </div>
-      <a href="contact/" class="bg-rfr-red text-white px-6 py-3 rounded-full text-sm font-semibold hover:bg-rfr-red-dark transition-colors">Start hiring</a>
+      <a href="https://calendly.com/greg-remotefirstrecruiting/15min" target="_blank" rel="noopener noreferrer" class="bg-rfr-red text-white px-6 py-3 rounded-full text-sm font-semibold hover:bg-rfr-red-dark transition-colors">Start hiring</a>
     </div>
-    <button class="md:hidden text-rfr-gray" onclick="toggleMobile()" aria-label="Menu">
+    <button class="lg:hidden text-rfr-gray" onclick="toggleMobile()" aria-label="Menu">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/>
       </svg>
@@ -123,26 +118,28 @@
   </div>
   <div id="mobile-menu" class="absolute left-4 right-4 top-full mt-2 rounded-3xl border border-rfr-border shadow-lg bg-white px-6 pb-5">
     <div class="flex flex-col gap-1 text-sm text-rfr-gray pt-4">
-      <p class="text-xs font-medium uppercase tracking-widest text-rfr-gray-mid mt-3 mb-1">About</p>
-      <a href="about/" class="py-1.5 hover:text-rfr-black transition-colors">Our Story</a>
-      <a href="case-studies/" class="py-1.5 hover:text-rfr-black transition-colors">Case Studies</a>
-      <a href="services/" class="py-1.5 hover:text-rfr-black transition-colors">Services &amp; Pricing</a>
-      <p class="text-xs font-medium uppercase tracking-widest text-rfr-gray-mid mt-3 mb-1">Popular Hires</p>
-      <a href="hire-csms/" class="py-1.5 hover:text-rfr-black transition-colors">Hire CSMs</a>
-      <a href="hire-sdr-in-latin-america/" class="py-1.5 hover:text-rfr-black transition-colors">Hire SDRs in LATAM</a>
-      <a href="hire-in-latin-america/" class="py-1.5 hover:text-rfr-black transition-colors">Hire in Latin America</a>
-      <a href="hire-in-europe/" class="py-1.5 hover:text-rfr-black transition-colors">Hire in Europe</a>
-      <a href="hire-in-north-america/" class="py-1.5 hover:text-rfr-black transition-colors">Hire in North America</a>
-      <a href="operational-hires/" class="py-1.5 hover:text-rfr-black transition-colors">Operational Hires</a>
+      <a href="." class="py-1.5 hover:text-rfr-black transition-colors">Home</a>
+      <a href="about/" class="py-1.5 hover:text-rfr-black transition-colors">About</a>
+      <a href="services/" class="py-1.5 hover:text-rfr-black transition-colors">Services</a>
+      <a href="services/#pricing" class="py-1.5 hover:text-rfr-black transition-colors">Pricing</a>
+      <a href="case-studies/" class="py-1.5 hover:text-rfr-black transition-colors">Case studies</a>
+      <p class="text-xs font-medium uppercase tracking-widest text-rfr-gray-mid mt-3 mb-1">Roles We Fill</p>
+      <a href="hire-csms/" class="py-1.5 hover:text-rfr-black transition-colors">Customer Success Managers</a>
+      <a href="hire-sdr-in-latin-america/" class="py-1.5 hover:text-rfr-black transition-colors">Sales Development Reps</a>
       <a href="sales-hires/" class="py-1.5 hover:text-rfr-black transition-colors">Sales Hires</a>
-      <a href="digital-marketing/" class="py-1.5 hover:text-rfr-black transition-colors">Digital Marketing</a>
-      <a href="technical-hires/" class="py-1.5 hover:text-rfr-black transition-colors">Technical Hires</a>
+      <a href="technical-hires/" class="py-1.5 hover:text-rfr-black transition-colors">Technical &amp; Engineering</a>
+      <a href="digital-marketing/" class="py-1.5 hover:text-rfr-black transition-colors">Digital Marketing &amp; SEO</a>
+      <a href="operational-hires/" class="py-1.5 hover:text-rfr-black transition-colors">Operations &amp; Project Managers</a>
       <a href="contract-staffing/" class="py-1.5 hover:text-rfr-black transition-colors">Contract Staffing</a>
+      <p class="text-xs font-medium uppercase tracking-widest text-rfr-gray-mid mt-3 mb-1">Hire by region</p>
+      <a href="hire-in-latin-america/" class="py-1.5 hover:text-rfr-black transition-colors">Latin America</a>
+      <a href="hire-in-europe/" class="py-1.5 hover:text-rfr-black transition-colors">Europe</a>
+      <a href="hire-in-north-america/" class="py-1.5 hover:text-rfr-black transition-colors">North America</a>
       <p class="text-xs font-medium uppercase tracking-widest text-rfr-gray-mid mt-3 mb-1">Resources</p>
       <a href="blog/" class="py-1.5 hover:text-rfr-black transition-colors">Blog</a>
       <a href="templates/" class="py-1.5 hover:text-rfr-black transition-colors">Templates &amp; SOPs</a>
       <a href="6-smart-hires/" class="py-1.5 hover:text-rfr-black transition-colors">6 Smart Hires</a>
-      <a href="contact/" class="mt-3 bg-rfr-red text-white px-4 py-2 rounded-full text-sm font-medium inline-block w-fit">Start hiring</a>
+      <a href="https://calendly.com/greg-remotefirstrecruiting/15min" target="_blank" rel="noopener noreferrer" class="mt-3 bg-rfr-red text-white px-4 py-2 rounded-full text-sm font-medium inline-block w-fit">Start hiring</a>
     </div>
   </div>
 </nav>
