@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Success &mdash; Remote First Recruiting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            rfr: {
+              red: '#FF4921',
+              'red-dark': '#C03A17',
+              black: '#30333D',
+              'gray-dark': '#464A57',
+              gray: '#5C6068',
+              'gray-mid': '#9BA1AD',
+              'gray-light': '#F1F1F1',
+              mist: '#F5F6F8',
+              border: '#E3E3E6',
+              gold: '#F8DA77',
+              teal: '#6AD8C6',
+            }
+          },
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    [contenteditable] { outline: none; }
+    [contenteditable="true"]:focus { box-shadow: 0 0 0 2px #FF4921; border-radius: 2px; }
+    #mobile-menu { display: none; }
+    @media (max-width: 1023px) {
+      #mobile-menu.open { display: block; max-height: calc(100vh - 104px); max-height: calc(100dvh - 104px); overflow-y: auto; }
+    }
+  </style>
+</head>
+<body class="font-sans bg-white text-rfr-black antialiased" style="font-weight:400;">
+
+<nav class="sticky top-0 z-40 px-4 md:px-6 pt-4">
+  <div class="max-w-7xl mx-auto bg-white rounded-full shadow-sm border border-rfr-border pl-6 pr-6 lg:pr-3 h-16 md:h-[72px] flex items-center justify-between">
+    <a href="../../" class="shrink-0" aria-label="Remote First Recruiting home">
+      <img src="../../assets/rfr-logo-black.png" alt="Remote First Recruiting" width="480" height="122" class="h-8 md:h-9 w-auto">
+    </a>
+    <div class="hidden lg:flex items-center gap-6 xl:gap-8 text-sm font-medium text-rfr-black">
+      <a href="../../about/" class="hover:text-rfr-red transition-colors">About</a>
+      <a href="../../services/" class="hover:text-rfr-red transition-colors">Services</a>
+      <a href="../../services/#pricing" class="hover:text-rfr-red transition-colors">Pricing</a>
+      <a href="../../case-studies/" class="hover:text-rfr-red transition-colors">Case studies</a>
+      <!-- Roles We Fill dropdown -->
+      <div id="dd-hires" class="relative">
+        <button onclick="toggleDD('hires')" class="flex items-center gap-1 hover:text-rfr-red transition-colors">
+          Roles We Fill
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div id="dd-hires-menu" class="hidden absolute left-0 top-full mt-4 w-72 bg-white border border-rfr-border rounded-2xl shadow-lg py-3 z-50 font-normal">
+          <span class="block px-4 py-2 text-sm text-rfr-gray-dark">Engineering &amp; Technology</span>
+          <span class="block px-4 py-2 text-sm text-rfr-gray-dark">Marketing &amp; Growth</span>
+          <span class="block px-4 py-2 text-sm text-rfr-gray-dark">Sales &amp; Business Development</span>
+          <span class="block px-4 py-2 text-sm text-rfr-gray-dark">Customer Success &amp; Support</span>
+          <span class="block px-4 py-2 text-sm text-rfr-gray-dark">Operations &amp; Leadership</span>
+          <span class="block px-4 py-2 text-sm text-rfr-gray-dark">Product &amp; Design</span>
+        </div>
+      </div>
+      <a href="../../contact/#book" class="bg-rfr-red text-white px-6 py-3 rounded-full text-sm font-semibold hover:bg-rfr-red-dark transition-colors">Start hiring</a>
+    </div>
+    <button class="lg:hidden text-rfr-gray" onclick="toggleMobile()" aria-label="Menu">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </div>
+  <div id="mobile-menu" class="absolute left-4 right-4 top-full mt-2 rounded-3xl border border-rfr-border shadow-lg bg-white px-6 pb-5">
+    <div class="flex flex-col gap-1 text-sm text-rfr-gray pt-4">
+      <a href="../../about/" class="py-1.5 hover:text-rfr-black transition-colors">About</a>
+      <a href="../../services/" class="py-1.5 hover:text-rfr-black transition-colors">Services</a>
+      <a href="../../services/#pricing" class="py-1.5 hover:text-rfr-black transition-colors">Pricing</a>
+      <a href="../../case-studies/" class="py-1.5 hover:text-rfr-black transition-colors">Case studies</a>
+      <p class="text-xs font-medium uppercase tracking-widest text-rfr-gray-mid mt-3 mb-1">Roles We Fill</p>
+      <span class="py-1.5 block text-rfr-gray-dark">Engineering &amp; Technology</span>
+      <span class="py-1.5 block text-rfr-gray-dark">Marketing &amp; Growth</span>
+      <span class="py-1.5 block text-rfr-gray-dark">Sales &amp; Business Development</span>
+      <span class="py-1.5 block text-rfr-gray-dark">Customer Success &amp; Support</span>
+      <span class="py-1.5 block text-rfr-gray-dark">Operations &amp; Leadership</span>
+      <span class="py-1.5 block text-rfr-gray-dark">Product &amp; Design</span>
+      <a href="../../contact/#book" class="mt-3 bg-rfr-red text-white px-4 py-2 rounded-full text-sm font-medium inline-block w-fit">Start hiring</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<section class="bg-rfr-black px-4 md:px-6 -mt-[80px] md:-mt-[88px] pt-[104px] md:pt-[120px] pb-8 md:pb-12">
+  <div class="max-w-7xl mx-auto bg-white rounded-3xl px-6 py-12 md:px-12 md:py-16">
+    <a href="../" class="inline-flex items-center gap-2 text-sm text-rfr-gray hover:text-rfr-black transition-colors mb-8">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+      All case studies
+    </a>
+    <span class="block text-xs font-semibold uppercase tracking-[0.16em] text-rfr-red mb-4">Customer Success</span>
+    <h1 class="text-3xl md:text-4xl xl:text-5xl font-medium leading-tight md:leading-tight tracking-tight text-rfr-black max-w-4xl">Why Founders are Hiring CSMs in the U.S. Instead of Offshore</h1>
+  </div>
+</section>
+
+<section class="py-14 md:py-20 px-6 bg-white">
+  <div class="max-w-3xl mx-auto">
+    <p class="text-base text-rfr-gray leading-relaxed mb-5">We recently collaborated with a newly funded SaaS company to fulfill their critical staffing needs. In this case study, we explore how our tailored approach facilitated the hiring of eight Customer Success Managers (CSMs) across the United States, all remote-based, with salaries ranging from $65,000 to $90,000, and possessing 2-5 years of SaaS experience. As well as why this company, and many founders we’ve worked with, are choosing to hire CSMs in the United States, instead of LATAM or Europe.</p>
+    <h2 class="text-2xl md:text-3xl font-medium tracking-tight text-rfr-black mt-12 mb-4">Challenges Faced</h2>
+    <p class="text-base text-rfr-gray leading-relaxed mb-5">The SaaS company, in its growth phase post-funding, encountered challenges in sourcing qualified CSMs who could work remotely. The competitive landscape and specific skill requirements made the recruitment process complex. Moreover, the company desired a diverse talent pool spread across different geographical regions in the US. It’s worth noting that the company has utilized our global hiring services, specifically helping them hire in Latin America, however, for these customer success managers they realized the importance of hiring within the United States.</p>
+    <h2 class="text-2xl md:text-3xl font-medium tracking-tight text-rfr-black mt-12 mb-4">Why They Chose the U.S. for these Hires</h2>
+    <p class="text-base text-rfr-gray leading-relaxed mb-5">The decision to hire Customer Success Managers (CSMs) in the US instead of from Latin America or Europe stems from several key factors:</p>
+    <p class="text-base text-rfr-gray leading-relaxed mb-5">Cultural Alignment: North American startups often prioritize cultural alignment and language proficiency when serving predominantly English-speaking customer bases. Hiring CSMs from the US ensures seamless communication and understanding of customer needs.</p>
+    <p class="text-base text-rfr-gray leading-relaxed mb-5">Time Zone Compatibility: Being in the same or similar time zones as their customers in North America facilitates better customer support and responsiveness. This enhances the overall customer experience and satisfaction.</p>
+    <p class="text-base text-rfr-gray leading-relaxed mb-5">Market Knowledge: CSMs based in the US tend to have a deeper understanding of the North American market dynamics, customer preferences, and industry trends. This insight is invaluable in tailoring customer success strategies and driving business growth.</p>
+    <p class="text-base text-rfr-gray leading-relaxed mb-5">Salary Considerations: While salaries for US-based hires may be higher compared to those in Latin America or Europe, companies recognize the importance of balancing salary requirements with the benefits of hiring locally. This includes reduced language barriers, cultural affinity, and accessibility for in-person meetings or events when necessary.</p>
+    <p class="text-base text-rfr-gray leading-relaxed mb-5">By choosing to hire CSMs in the US, companies can effectively meet their customer success goals while acknowledging the value of a diverse and inclusive workforce. It's about finding the right balance between salary considerations and the strategic advantages of hiring locally.</p>
+    <h2 class="text-2xl md:text-3xl font-medium tracking-tight text-rfr-black mt-12 mb-4">Solutions Implemented</h2>
+    <p class="text-base text-rfr-gray leading-relaxed mb-5">Customized Recruitment Strategy : Our team crafted a recruitment strategy tailored to the client's requirements. This included leveraging our extensive network and utilizing targeted job postings on remote work platforms to attract suitable candidates.</p>
+    <p class="text-base text-rfr-gray leading-relaxed mb-5">Thorough Screening Process : Our team conducted rigorous screenings to evaluate candidates' technical competencies, soft skills, and remote work experience. We utilized video interviews and assessments to ensure compatibility with the remote work environment.</p>
+    <p class="text-base text-rfr-gray leading-relaxed mb-5">Diverse Talent Pool : Recognizing the importance of diversity, we actively sought candidates from varied backgrounds and regions across the US. This approach enriched the talent pool and fostered a culture of inclusivity within the client's organization.</p>
+    <p class="text-base text-rfr-gray leading-relaxed mb-5">Salary Negotiation Assistance : Remote First Recruiting provided guidance and support throughout the salary negotiation process, ensuring that both the company and the candidates reached mutually beneficial agreements within the specified salary ranges.</p>
+    <h2 class="text-2xl md:text-3xl font-medium tracking-tight text-rfr-black mt-12 mb-4">Results Achieved</h2>
+    <p class="text-base text-rfr-gray leading-relaxed mb-5">Through our collaborative efforts, Remote First Recruiting successfully assisted the SaaS company in hiring eight qualified CSMs, all working remotely across different states in the US. The candidates brought valuable SaaS experience ranging from 2 to 5 years, aligning perfectly with the client's needs and robust software understanding. Additionally, the salary ranges offered were competitive, attracting top-tier talent to the organization.</p>
+    <p class="text-base text-rfr-gray leading-relaxed mb-5">The partnership between Remote First Recruiting and the recently funded SaaS company exemplifies the effectiveness of a tailored remote recruitment approach. By understanding our client's unique requirements, leveraging our network, and prioritizing diversity, we facilitated the acquisition of top talent in the competitive landscape of remote work.</p>
+    <p class="text-base text-rfr-gray leading-relaxed mb-5">Ready to hire your customer success manager in the United States? Feel free to book a time on our calendar .</p>
+    <p class="text-base text-rfr-gray leading-relaxed mb-5">U.S. Hires Customer Success Managers</p>
+    <p class="text-base text-rfr-gray leading-relaxed mb-5">Why Hiring a Sales Development Representative from Latin America is a Game-Changer for Your SaaS Startup</p>
+  </div>
+</section>
+
+<section class="px-4 md:px-6 pb-8 md:pb-12 bg-white">
+  <div class="max-w-5xl mx-auto bg-rfr-black text-white text-center rounded-3xl px-6 py-14 md:py-20">
+    <h2 class="text-3xl md:text-4xl font-semibold leading-snug tracking-tight mb-5">Let&rsquo;s find your <span class="text-rfr-red">next great hire.</span></h2>
+    <p class="text-white/80 mb-9 text-base md:text-lg leading-relaxed max-w-2xl mx-auto">Tell us who you&rsquo;re looking for. We&rsquo;ll share how we can help, what to expect, and where to start.</p>
+    <a href="../../contact/#book" class="inline-block text-center px-7 py-3.5 rounded-full text-base font-semibold bg-rfr-red text-white hover:bg-rfr-red-dark transition-colors">Let&rsquo;s Talk Hiring</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="bg-rfr-mist pt-16 pb-24 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid md:grid-cols-2 lg:grid-cols-5 gap-10 mb-10">
+        <div class="md:col-span-2">
+          <a href="../../" class="inline-block mb-5"><img src="../../assets/rfr-logo-black.png" alt="Remote First Recruiting" width="480" height="122" class="h-10 w-auto"></a>
+          <p class="text-rfr-gray text-sm leading-relaxed max-w-xs">Specialized recruiting for remote-first companies. Remote-first since day one.</p>
+        </div>
+        <div>
+          <h4 class="text-sm font-semibold text-rfr-black mb-4">Company</h4>
+          <ul class="space-y-2.5 text-sm text-rfr-gray">
+            <li><a href="../../about/" class="hover:text-rfr-black transition-colors">Our Story</a></li>
+            <li><a href="../../case-studies/" class="hover:text-rfr-black transition-colors">Case Studies</a></li>
+            <li><a href="../../services/" class="hover:text-rfr-black transition-colors">Services</a></li>
+            <li><a href="../../blog/" class="hover:text-rfr-black transition-colors">Blog</a></li>
+            <li><a href="../../templates/" class="hover:text-rfr-black transition-colors">Templates &amp; SOPs</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-sm font-semibold text-rfr-black mb-4">Popular Hires</h4>
+          <ul class="space-y-2.5 text-sm text-rfr-gray">
+            <li><a href="../../hire-csms/" class="hover:text-rfr-black transition-colors">Hire a CSM</a></li>
+            <li><a href="../../hire-sdr-in-latin-america/" class="hover:text-rfr-black transition-colors">Hire an SDR in LATAM</a></li>
+            <li><a href="../../hire-an-executive-assistant/" class="hover:text-rfr-black transition-colors">Hire an Executive Assistant</a></li>
+            <li><a href="../../hire-in-latin-america/" class="hover:text-rfr-black transition-colors">Hire in Latin America</a></li>
+            <li><a href="../../hire-in-europe/" class="hover:text-rfr-black transition-colors">Hire in Europe</a></li>
+            <li><a href="../../hire-in-north-america/" class="hover:text-rfr-black transition-colors">Hire in North America</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-sm font-semibold text-rfr-black mb-4">Contact</h4>
+          <ul class="space-y-2.5 text-sm text-rfr-gray">
+          <li><a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#116;&#101;&#97;&#109;&#64;&#114;&#101;&#109;&#111;&#116;&#101;&#102;&#105;&#114;&#115;&#116;&#114;&#101;&#99;&#114;&#117;&#105;&#116;&#105;&#110;&#103;&#46;&#99;&#111;&#109;" class="hover:text-rfr-black transition-colors">&#116;&#101;&#97;&#109;&#64;&#114;&#101;&#109;&#111;&#116;&#101;&#102;&#105;&#114;&#115;&#116;&#114;&#101;&#99;&#114;&#117;&#105;&#116;&#105;&#110;&#103;&#46;&#99;&#111;&#109;</a></li>
+          <li><a href="../../contact/" class="hover:text-rfr-black transition-colors">Contact Us</a></li>
+          <li><a href="../../privacy-policy/" class="hover:text-rfr-black transition-colors">Privacy Policy</a></li>
+          <li><a href="https://www.linkedin.com/company/remote-first-recruiting" target="_blank" rel="noopener noreferrer" class="hover:text-rfr-black transition-colors">LinkedIn</a></li>
+        </ul>
+        </div>
+      </div>
+      <div class="border-t border-rfr-border pt-8 flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-rfr-gray">
+        <span>&copy; 2026 Dynamite Ventures, Inc. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+<script>
+  var activeDD = null;
+  function toggleDD(n) {
+    ['about','hires','resources'].forEach(function(k) {
+      if (k !== n) { var m = document.getElementById('dd-'+k+'-menu'); if(m) m.classList.add('hidden'); }
+    });
+    var menu = document.getElementById('dd-'+n+'-menu');
+    menu.classList.toggle('hidden');
+    activeDD = menu.classList.contains('hidden') ? null : n;
+  }
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('[id^="dd-"]')) {
+      ['about','hires','resources'].forEach(function(k) {
+        var m = document.getElementById('dd-'+k+'-menu'); if(m) m.classList.add('hidden');
+      });
+      activeDD = null;
+    }
+  });
+  function toggleMobile() { document.getElementById('mobile-menu').classList.toggle('open'); }
+</script>
+</body>
+</html>
