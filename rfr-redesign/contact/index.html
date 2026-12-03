@@ -121,12 +121,10 @@
   <div class="max-w-5xl mx-auto">
     <h2 class="text-2xl md:text-3xl font-semibold leading-snug tracking-tight text-rfr-black mb-3">Pick a time that works</h2>
     <p class="text-base text-rfr-gray leading-relaxed mb-8 max-w-2xl">Fifteen minutes, straight into the calendar below. No forms to fill in first.</p>
-    <iframe src="https://calendly.com/greg-remotefirstrecruiting/15min?embed_type=Inline&amp;embed_domain=dynamite-ventures.github.io&amp;hide_gdpr_banner=1&amp;primary_color=FF4921"
-      title="Book a 15 minute call with Remote First Recruiting"
-      class="w-full rounded-3xl border border-rfr-border h-[1050px] md:h-[760px]"></iframe>
-    <noscript>
-      <p class="text-sm text-rfr-gray">Scheduling needs JavaScript. <a href="https://calendly.com/greg-remotefirstrecruiting/15min" target="_blank" rel="noopener noreferrer" class="font-medium text-rfr-black border-b border-rfr-red">Open the calendar in a new tab</a> instead.</p>
-    </noscript>
+    <div class="calendly-inline-widget rounded-3xl overflow-hidden border border-rfr-border"
+      data-url="https://calendly.com/greg-remotefirstrecruiting/15min?hide_gdpr_banner=1&amp;hide_landing_page_details=1&amp;primary_color=FF4921"
+      style="min-width:320px;height:700px"></div>
+    <p class="text-sm text-rfr-gray mt-4">Calendar not loading? <a href="https://calendly.com/greg-remotefirstrecruiting/15min" target="_blank" rel="noopener noreferrer" class="font-medium text-rfr-black border-b border-rfr-red">Open it in a new tab</a>.</p>
   </div>
 </section>
 
@@ -319,5 +317,6 @@
   });
   function toggleMobile() { document.getElementById('mobile-menu').classList.toggle('open'); }
 </script>
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
 </body>
 </html>
